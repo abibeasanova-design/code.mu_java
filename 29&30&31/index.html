@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>code.mu — Таймеры, таблицы, редактирование</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.5; }
+        section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        h2 { margin-top: 0; color: #2c3e50; }
+        .hidden { display: none; }
+        td { width: 60px; height: 60px; border: 1px solid black; }
+        .green-bg { background-color: lightgreen; }
+        #elem-adj-html-1 { border: 1px solid red; }
+    </style>
+</head>
+<body>
+
+    <section>
+        <h2>Остановка таймера №1</h2>
+        <p id="timer-out-1"></p>
+    </section>
+
+    <section>
+        <h2>Кнопка для запуска таймера №1</h2>
+        <button id="timer-start-1">start</button>
+        <p id="timer-out-2"></p>
+    </section>
+
+    <section>
+        <h2>Многократное нажатие на кнопку №1</h2>
+        <button id="timer-start-2">start</button>
+        <p id="timer-out-3"></p>
+    </section>
+
+    <section>
+        <h2>Две кнопки (стоп и старт) №1, №2</h2>
+        <p id="timer-out-4">100</p>
+        <button id="timer-start-3">start</button>
+        <button id="timer-stop-3">stop</button>
+        <div>
+            <input type="button" id="start" value="start">
+            <input type="button" id="stop" value="stop">
+            <p id="timer-out-5"></p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Практика на таймеры и DOM №1-№3</h2>
+        <input id="dom-timer-input1" value="1">
+        <p id="dom-timer-out1"></p>
+        <input id="dom-timer-input2" value="10">
+        <p id="dom-timer-out2"></p>
+        <input id="dom-timer-input3" value="10">
+        <p id="dom-timer-out3"></p>
+    </section>
+
+    <section>
+        <h2>Ошибка с this в setInterval №1</h2>
+        <input type="button" id="this-btn" value="1">
+        <p id="this-out"></p>
+    </section>
+
+    <section>
+        <h2>Практика на таймеры и DOM №1-№5</h2>
+        <button id="practice-start-1">start</button>
+        <p id="practice-out-1">0</p>
+        <button id="practice-start-2">start</button>
+        <p id="practice-out-2">10</p>
+        <input id="practice-input-3" value="5">
+        <p id="practice-out-3"></p>
+        <input id="practice-input-4" value="5">
+        <p id="practice-out-4"></p>
+        <input id="practice-input-5" value="5">
+        <button id="practice-start-5">start</button>
+        <p id="practice-out-5"></p>
+    </section>
+
+    <section>
+        <h2>Задержка перед выполнением (setTimeout) №1</h2>
+        <p id="timeout-out"></p>
+    </section>
+
+    <section>
+        <h2>Запуск таймера рекурсией №1</h2>
+        <p id="recursion-out"></p>
+    </section>
+
+    <section>
+        <h2>Создание и вставка элементов №1, №2</h2>
+        <ol id="create-ol"></ol>
+        <ol id="create-ol-2"></ol>
+        <button id="create-btn-2">click me</button>
+    </section>
+
+    <section>
+        <h2>Привязывание событий при вставке №1</h2>
+        <ol id="create-ol-3"></ol>
+        <button id="create-btn-3">click me</button>
+    </section>
+
+    <section>
+        <h2>Создание элементов в цикле №1</h2>
+        <ul id="cycle-ul"></ul>
+    </section>
+
+    <section>
+        <h2>Навешивание обработчиков в цикле №1</h2>
+        <div id="inputs-div"></div>
+        <p id="inputs-out"></p>
+    </section>
+
+    <section>
+        <h2>Удаление элементов №1, №2</h2>
+        <ul id="remove-ul">
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+        </ul>
+        <ul id="parent">
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+        </ul>
+        <input type="button" id="remove-btn" value="Удалить последний">
+    </section>
+
+    <section>
+        <h2>Вставка в начало или конец (append/prepend) №1</h2>
+        <ul id="append-prepend-ul">
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Вставка перед элементом (insertBefore) №1, №2</h2>
+        <ul id="parent-insert">
+            <li>text</li>
+            <li>text</li>
+            <li id="elem-insert">text</li>
+            <li>text</li>
+            <li>text</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Смежная вставка (insertAdjacentElement) №1-№3</h2>
+        <div id="elem-adj-1" style="border: 1px solid red;">
+            <p>text</p>
+            <p>text</p>
+            <p>text</p>
+        </div>
+        <br>
+        <div id="elem-adj-2" style="border: 1px solid red;">
+            <p>text</p>
+            <p>text</p>
+            <p>text</p>
+        </div>
+        <br>
+        <div id="elem-adj-3" style="border: 1px solid red;">
+            <p>text</p>
+            <p>text</p>
+            <p>text</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Смежная вставка тегов (insertAdjacentHTML) №1</h2>
+        <div id="elem-adj-html-1">
+            <p>text</p>
+            <p>text</p>
+            <p>text</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Клонирование элементов №1</h2>
+        <input id="clone-input" value="text">
+        <button id="clone-btn">Клонировать</button>
+        <div id="clone-container"></div>
+    </section>
+
+    <section>
+        <h2>Проверка элементов (matches, contains) №1-№3</h2>
+        <div id="check-elem-1" class="www"></div>
+        <p id="check-elem-2"></p>
+        <div id="check-elem-3-outer">
+            <p id="check-elem-3-inner"></p>
+        </div>
+        <p id="check-out"></p>
+    </section>
+
+    <section>
+        <h2>Создание элементов из массива №1</h2>
+        <div id="array-parent"></div>
+    </section>
+
+    <section>
+        <h2>Практика на создание списков ul №1-№4</h2>
+        <ul id="practice-ul"></ul>
+    </section>
+
+    <section>
+        <h2>Создание HTML таблиц №1</h2>
+        <table id="table-1"></table>
+    </section>
+
+    <section>
+        <h2>Таблица с числами 1-25 и чётными №1, №2</h2>
+        <table id="table-2"></table>
+        <br>
+        <table id="table-3"></table>
+    </section>
+
+    <section>
+        <h2>Таблица из двумерного массива №1, №2</h2>
+        <table id="table-4"></table>
+        <br>
+        <table id="table-5"></table>
+    </section>
+
+    <section>
+        <h2>Таблица работников №1-№3</h2>
+        <table id="table-6"></table>
+    </section>
+
+    <section>
+        <h2>Добавление рядов и колонок №1, №2</h2>
+        <table id="table-7"></table>
+        <button id="add-row-btn">Добавить ряд</button>
+        <br><br>
+        <table id="table-8">
+            <tr><td></td><td></td></tr>
+            <tr><td></td><td></td></tr>
+        </table>
+        <button id="add-row-col-btn">Добавить ряд и колонку</button>
+    </section>
+
+    <section>
+        <h2>Изменение ячеек таблицы №1</h2>
+        <table id="table-9">
+            <tr><td>1</td><td>2</td></tr>
+            <tr><td>3</td><td>4</td></tr>
+        </table>
+        <button id="double-cells-btn">Увеличить в 2 раза</button>
+    </section>
+
+    <section>
+        <h2>Самоудаление новых элементов №1</h2>
+        <ul id="self-remove-ul">
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+        </ul>
+        <input type="button" id="self-remove-btn" value="Добавить">
+    </section>
+
+    <section>
+        <h2>Ссылка на удаление элемента №1</h2>
+        <div id="parent-link-remove">
+            <p id="elem-link-remove">text</p>
+            <a href="" id="remove-link">remove</a>
+        </div>
+    </section>
+
+    <section>
+        <h2>Создание ссылок для удаления №1, №2</h2>
+        <ul id="links-remove-ul">
+            <li>item 1</li>
+            <li>item 2</li>
+            <li>item 3</li>
+        </ul>
+        <table id="table-10">
+            <tr><td>1</td><td>2</td></tr>
+            <tr><td>3</td><td>4</td></tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>Редактирование отдельного элемента №1</h2>
+        <div id="edit-parent">
+            <p id="edit-elem">text</p>
+            <input id="edit-input">
+        </div>
+    </section>
+
+    <section>
+        <h2>Редактирование по клику (input) №1</h2>
+        <p id="edit-click-elem">text</p>
+    </section>
+
+    <section>
+        <h2>Редактирование в группе элементов №1, №2</h2>
+        <div id="edit-group">
+            <p>text1</p>
+            <p>text2</p>
+            <p>text3</p>
+        </div>
+        <ul id="edit-group-ul">
+            <li>item 1</li>
+            <li>item 2</li>
+        </ul>
+        <table id="table-11">
+            <tr><td>1</td><td>2</td></tr>
+            <tr><td>3</td><td>4</td></tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>Редактирование через span и ссылка удаления №1, №2</h2>
+        <div id="parent-span-edit">
+            <p><span>text1</span></p>
+            <p><span>text2</span></p>
+            <p><span>text3</span></p>
+        </div>
+        <div id="parent-span-edit-2">
+            <p>text1</p>
+            <p>text2</p>
+            <p>text3</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Перечёркивание и удаление ссылки №1-№4</h2>
+        <div id="strike-container">
+            <p>text1</p>
+            <p>text2</p>
+            <p>text3</p>
+        </div>
+        <table id="table-12">
+            <tr><td>1</td><td>2</td></tr>
+            <tr><td>3</td><td>4</td></tr>
+        </table>
+    </section>
+
+    <section>
+        <h2>Кнопки скрытия и показа №1</h2>
+        <p id="toggle-elem">text</p>
+        <button id="toggle-btn">Показать/Скрыть</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

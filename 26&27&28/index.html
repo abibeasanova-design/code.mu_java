@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>code.mu — События, Select и Контекст</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.5; }
+        section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        h2 { margin-top: 0; color: #2c3e50; }
+        #task-ev-1 { padding: 10px; border: 1px solid black; display: inline-block; cursor: pointer; }
+        #task-ev-2-ul { padding: 20px; border: 2px solid red; list-style: none; }
+        #task-ev-2-ul li { margin-bottom: 10px; border: 1px dashed black; padding: 5px; cursor: pointer; }
+        #task-eb-1-div { padding: 20px; border: 4px solid red; }
+        #task-eb-1-ul { padding: 20px; border: 4px solid orange; list-style: none; }
+        #task-eb-1-ul li { padding: 20px; border: 4px solid green; }
+        #block { display: none; padding: 10px; border: 1px solid green; margin-top: 10px; }
+        #block.active { display: block; }
+        #task-deleg-ul { padding: 20px; border: 1px solid blue; list-style: none; }
+        #task-deleg-ul li { padding: 5px; border: 1px dashed gray; margin-bottom: 5px; cursor: pointer; }
+        #task-univ-ul { padding: 20px; border: 1px solid blue; list-style: none; }
+        #task-univ-ul li { padding: 5px; border: 1px dashed gray; margin-bottom: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <section>
+        <h2>Работа с выпадающими списками №1, №2</h2>
+        <select id="task-select-1">
+            <option>one</option>
+            <option selected>two</option>
+            <option>three</option>
+        </select>
+        <button id="task-select-btn-1">Показать</button>
+        <p id="task-select-out-1"></p>
+
+        <select id="task-select-years"></select>
+        <p id="task-select-out-2"></p>
+    </section>
+
+    <section>
+        <h2>Изменение выбранного пункта списка №1</h2>
+        <select id="task-select-months">
+            <option value="0">Январь</option>
+            <option value="1">Февраль</option>
+            <option value="2">Март</option>
+            <option value="3">Апрель</option>
+            <option value="4">Май</option>
+            <option value="5">Июнь</option>
+            <option value="6">Июль</option>
+            <option value="7">Август</option>
+            <option value="8">Сентябрь</option>
+            <option value="9">Октябрь</option>
+            <option value="10">Ноябрь</option>
+            <option value="11">Декабрь</option>
+        </select>
+    </section>
+
+    <section>
+        <h2>Номер выбранного пункта (selectedIndex) №1, №2</h2>
+        <input id="task-selindex-input" type="number" value="0">
+        <select id="task-selindex-select">
+            <option value="one">один</option>
+            <option value="two" selected>два</option>
+            <option value="three">три</option>
+        </select>
+
+        <select id="task-selindex-weekdays">
+            <option>Понедельник</option>
+            <option>Вторник</option>
+            <option>Среда</option>
+            <option>Четверг</option>
+            <option>Пятница</option>
+            <option>Суббота</option>
+            <option>Воскресенье</option>
+        </select>
+    </section>
+
+    <section>
+        <h2>Массив пунктов списка №1</h2>
+        <select id="task-selarr-select">
+            <option value="1">one</option>
+            <option value="2">two</option>
+            <option value="3">three</option>
+        </select>
+    </section>
+
+    <section>
+        <h2>Работа с пунктами списка №1</h2>
+        <select id="task-selop-select">
+            <option value="1">one</option>
+            <option value="2" selected>two</option>
+            <option value="3">three</option>
+        </select>
+    </section>
+
+    <section>
+        <h2>Выбор пункта списка №1</h2>
+        <select id="task-selsel-select">
+            <option value="1">one</option>
+            <option value="2">two</option>
+            <option value="3">three</option>
+        </select>
+        <button id="task-selsel-btn">Выбрать последний</button>
+    </section>
+
+    <section>
+        <h2>Основы работы с объектом Event №1</h2>
+        <button id="task-event-btn">Кликни меня</button>
+    </section>
+
+    <section>
+        <h2>Координаты события №1</h2>
+        <div id="task-coords-box" style="height: 100px; border: 1px solid black; padding: 10px;">
+            Координаты: <span id="task-coords-out"></span>
+        </div>
+    </section>
+
+    <section>
+        <h2>Тип события №1</h2>
+        <button id="task-eventtype-btn">Кликни меня</button>
+    </section>
+
+    <section>
+        <h2>Всплытие и делегирование (№1)</h2>
+        <ul id="task-ev-2-ul">
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Коды клавиш (№1-№5)</h2>
+        <input id="task-keycodes-input" placeholder="Нажимайте клавиши">
+        <p id="task-keycodes-out"></p>
+        <br>
+        <p>Enter code: <span id="task-key-enter"></span></p>
+        <p>Backspace code: <span id="task-key-backspace"></span></p>
+        <br>
+        <input id="task-key-enter-input" placeholder="Введите текст и нажмите Enter">
+        <p id="task-key-enter-out"></p>
+    </section>
+
+    <section>
+        <h2>Клавиши-модификаторы (№1, №2)</h2>
+        <div id="task-ev-1">Кликни с Alt</div>
+        <ul id="task-mod-ul">
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Отмена действия по умолчанию (№1, №2)</h2>
+        <a href="https://code.mu" id="task-pd-link">Ссылка</a>
+        <br><br>
+        <input id="task-pd-input1" type="number" value="5">
+        <input id="task-pd-input2" type="number" value="10">
+        <a href="https://code.mu" id="task-pd-link2">Посчитать</a>
+        <p id="task-pd-out"></p>
+    </section>
+
+    <section>
+        <h2>Всплытие событий (№1, №2)</h2>
+        <div id="task-bubble-div">
+            <ul id="task-bubble-ul">
+                <li>1</li>
+                <li>2</li>
+                <li>3</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2>Прекращение всплытия №1</h2>
+        <div id="parent">
+            <button id="btn-stop">Click me</button>
+            <div id="block">text</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Делегирование событий №1</h2>
+        <ul id="task-deleg-ul">
+            <li>item</li>
+            <li>item</li>
+            <li>item</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Универсальное делегирование №1</h2>
+        <ul id="task-univ-ul">
+            <li><i>item</i> item</li>
+            <li><i>item</i> item</li>
+            <li><i>item</i> item</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Контекст непривязанной функции №1</h2>
+        <input id="elem-ctx" value="text">
+        <p id="ctx-out1"></p>
+    </section>
+
+    <section>
+        <h2>Контекст через переменную №1</h2>
+        <input id="elem-ctx-var" value="3">
+        <p id="ctx-out2"></p>
+    </section>
+
+    <section>
+        <h2>Контекст через параметр №1</h2>
+        <input id="elem-ctx-param" value="3">
+        <p id="ctx-out3"></p>
+    </section>
+
+    <section>
+        <h2>Контекст через стрелочную функцию №1</h2>
+        <input id="elem-ctx-arrow" value="3">
+        <p id="ctx-out4"></p>
+    </section>
+
+    <section>
+        <h2>Метод call с параметрами №1</h2>
+        <input id="elem-call" value="hello">
+        <p id="ctx-out5"></p>
+    </section>
+
+    <section>
+        <h2>Метод bind №1</h2>
+        <input id="elem-bind" value="hello">
+        <p id="ctx-out6"></p>
+        <p id="ctx-out7"></p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>code.mu — DOM задачи</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.5; }
+        section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        h2 { margin-top: 0; color: #2c3e50; }
+        .result { color: #27ae60; font-weight: bold; }
+        .task-block { margin-bottom: 10px; }
+        textarea { width: 100%; max-width: 300px; height: 60px; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Поиск элемента по id -->
+    <section>
+        <h2>Поиск элемента по id (getElementById)</h2>
+        <div id="task1-element"></div>
+    </section>
+
+    <!-- 2. Поиск элемента по имени тега -->
+    <section>
+        <h2>Поиск элемента по имени тега (getElementsByTagName)</h2>
+        <ul id="task2-list">
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+        </ul>
+    </section>
+
+    <!-- 3. Поиск элемента по имени класса -->
+    <section>
+        <h2>Поиск элемента по имени класса (getElementsByClassName)</h2>
+        <div id="task3-container">
+            <p class="www">elem 1</p>
+            <p class="www">elem 2</p>
+            <p class="www">elem 3</p>
+        </div>
+    </section>
+
+    <!-- 4. Поиск потомков -->
+    <section>
+        <h2>Поиск потомков (firstElementChild, lastElementChild, children)</h2>
+        <ul id="task4-element">
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+        </ul>
+
+        <ul id="task4-element2">
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+        </ul>
+
+        <ul id="task4-element3">
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+            <li>text</li>
+        </ul>
+    </section>
+
+    <!-- 5. Поиск родителя -->
+    <section>
+        <h2>Поиск родителя (parentElement)</h2>
+        <div id="task5-div">
+            <ul id="task5-ul">
+                <li>text</li>
+                <li>text</li>
+                <li id="task5-element">text</li>
+                <li>text</li>
+                <li>text</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 6. Поиск всех родителей (closest) -->
+    <section>
+        <h2>Поиск всех родителей (closest)</h2>
+        <header id="task6-header1">
+            <div>
+                <p>
+                    <span id="task6-element1"></span>
+                </p>
+            </div>
+        </header>
+
+        <header id="task6-header2">
+            <div class="www">
+                <p class="www">
+                    <span id="task6-element2"></span>
+                </p>
+            </div>
+        </header>
+    </section>
+
+    <!-- 7. Поиск соседей (previousElementSibling, nextElementSibling) -->
+    <section>
+        <h2>Поиск соседей</h2>
+        <ul>
+            <li>text</li>
+            <li>text</li>
+            <li id="task7-element1">text</li>
+            <li>text</li>
+            <li>text</li>
+        </ul>
+
+        <ul>
+            <li>text</li>
+            <li>text</li>
+            <li id="task7-element2">text</li>
+            <li>text</li>
+            <li>text</li>
+        </ul>
+
+        <ul>
+            <li>text</li>
+            <li>text</li>
+            <li id="task7-element3">text</li>
+            <li>text</li>
+            <li>text</li>
+        </ul>
+    </section>
+
+    <!-- 8. Поиск внутри родителя -->
+    <section>
+        <h2>Поиск элементов внутри другого элемента</h2>
+        <div id="parent">
+            <p class="www">text</p>
+            <p class="www">text</p>
+            <p class="www">text</p>
+            <p class="ggg">text</p>
+            <p class="ggg">text</p>
+            <p class="ggg">text</p>
+        </div>
+    </section>
+
+    <!-- 9. Работа с узлами -->
+    <section>
+        <h2>Работа с узлами (Node vs Element)</h2>
+        <div id="task9-element"><!--коммент--><span>tag</span><b>tag</b></div>
+        <div id="task9-element2"><!--коммент--><span>tag</span><b>tag</b></div>
+        <div id="task9-element3"><!--коммент--><span>tag</span><b>tag</b></div>
+    </section>
+
+    <!-- 10. Перебор узлов циклом -->
+    <section>
+        <h2>Перебор узлов циклом</h2>
+        <div id="task10-element">text<b>tag</b><!--коммент--><span>tag</span><b>tag</b><!--коммент--></div>
+    </section>
+
+    <!-- 11. Название узлов (nodeName) -->
+    <section>
+        <h2>Название узлов (nodeName)</h2>
+        <div id="task11-element">text<b>tag</b><!--коммент--><span>tag</span><b>tag</b><!--коммент--></div>
+    </section>
+
+    <!-- 12. Тип узлов (nodeType) -->
+    <section>
+        <h2>Тип узлов (nodeType)</h2>
+        <div id="task12-element">text<b>tag</b><!--коммент--><span>tag</span><b>tag</b><!--коммент--></div>
+    </section>
+
+    <!-- 13. Текст узлов (textContent) -->
+    <section>
+        <h2>Текст узлов (textContent)</h2>
+        <div id="task13-1">text<b>tag</b><!--коммент--><span>tag</span><b>tag</b><!--коммент--></div>
+        <div id="task13-2">text<b>tag</b><!--коммент--><span>tag</span><b>tag</b><!--коммент--></div>
+        <div id="task13-3">text<b>tag</b><!--коммент--><span>tag</span><b>tag</b><!--коммент--></div>
+        <div id="task13-4">text<b>tag</b><!--коммент--><span>tag</span><b>tag</b><!--коммент--></div>
+    </section>
+
+    <!-- 14. Работа с textarea -->
+    <section>
+        <h2>Работа с textarea</h2>
+        <textarea id="task14-textarea"></textarea>
+        <p id="task14-output"></p>
+    </section>
+
+    <!-- 15. Атрибут disabled -->
+    <section>
+        <h2>Атрибут disabled</h2>
+        <input id="task15-input1" value="input 1">
+        <button id="task15-btn1">Заблокировать</button>
+        <br><br>
+        <input id="task15-input2" value="input 2">
+        <button id="task15-btn2-1">Заблокировать</button>
+        <button id="task15-btn2-2">Разблокировать</button>
+        <br><br>
+        <input id="task15-input3" value="input 3">
+        <button id="task15-btn3">Проверить</button>
+        <span id="task15-status"></span>
+    </section>
+
+    <!-- 16. Чекбоксы -->
+    <section>
+        <h2>Чекбоксы</h2>
+        <input type="checkbox" id="task16-checkbox1">
+        <button id="task16-btn1">Отметить</button>
+        <button id="task16-btn2">Снять</button>
+        <br><br>
+        <input type="checkbox" id="task16-checkbox2">
+        <button id="task16-btn3">Проверить</button>
+        <p id="task16-output"></p>
+    </section>
+
+    <!-- 17. Чередование атрибутов без значений -->
+    <section>
+        <h2>Чередование атрибутов без значений</h2>
+        <input id="task17-element" disabled value="disabled input">
+        <input id="task17-button" type="button" value="Переключить">
+        <p id="task17-explanation"></p>
+        <br>
+        <input type="checkbox" id="task17-checkbox">
+        <button id="task17-checkbox-btn">Переключить чекбокс</button>
+    </section>
+
+    <!-- 18. Радиокнопки -->
+    <section>
+        <h2>Радиокнопки</h2>
+        <input type="radio" name="radio-group" value="1">
+        <input type="radio" name="radio-group" value="2">
+        <input type="radio" name="radio-group" value="3">
+        <button id="task18-btn">Показать выбранную</button>
+        <p id="task18-output"></p>
+    </section>
+
+    <!-- 19. Событие change -->
+    <section>
+        <h2>Событие change</h2>
+        <input id="task19-input1" value="text">
+        <p id="task19-output1"></p>
+        <br>
+        <input type="checkbox" id="task19-checkbox">
+        <p id="task19-output2"></p>
+        <br>
+        <input id="task19-input2" value="">
+        <p id="task19-output3"></p>
+    </section>
+
+    <!-- 20. Событие input -->
+    <section>
+        <h2>Событие input</h2>
+        <input id="task20-input1">
+        <p id="task20-output1"></p>
+        <br>
+        <input id="task20-input2">
+        <p id="task20-output2"></p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

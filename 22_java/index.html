@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Стилизация</title>
+    <style>
+        .task-block { border: 1px dashed #ccc; padding: 10px; margin-bottom: 15px; }
+        #task6-elem {
+            display: none;
+            width: 200px;
+            height: 200px;
+            border: 1px solid green;
+        }
+        #task6-elem.active {
+            display: block;
+        }
+        .strike { text-decoration: line-through; }
+        .bold { font-weight: bold; }
+        .red { color: red; }
+    </style>
+</head>
+<body>
+
+    <div class="task-block">
+        <div id="task1-elem"></div>
+        <button id="task1-btn">Кнопка</button>
+    </div>
+
+    <div class="task-block">
+        <div id="task2-elem">Текст</div>
+        <button id="task2-btn">Кнопка</button>
+    </div>
+
+    <div class="task-block">
+        <ul id="task3-list">
+            <li>Пункт 1</li>
+            <li>Пункт 2</li>
+        </ul>
+        <button id="task3-btn">Кнопка</button>
+    </div>
+
+    <div class="task-block">
+        <p id="task4-elem">Текст абзаца для кнопок</p>
+        <button id="task4-btn-strike">перечеркнуть</button>
+        <button id="task4-btn-bold">сделать жирным</button>
+        <button id="task4-btn-red">сделать красным</button>
+    </div>
+
+    <div class="task-block">
+        <button id="task6-btn">click me</button>
+        <div id="task6-elem"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
